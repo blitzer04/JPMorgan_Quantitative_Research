@@ -20,7 +20,7 @@ This module predicts the probability of default for personal loan borrowers to e
 This module analyzes historical natural gas price trends and prices complex storage contracts using seasonal arbitrage strategies.
 
 * **Price Forecasting**: `nat_gas_analysis.py` fits a seasonal model using linear trends and sinusoidal patterns to estimate prices for any future date.
-* **Storage Valuation**: `pricing-model.py` calculates the value of storage contracts by modeling the revenue from sales minus costs for storage rental, injection, withdrawal, and transportation.
+* **Storage Valuation**: `pricing_model.py` calculates the value of storage contracts by modeling the revenue from sales minus costs for storage rental, injection, withdrawal, and transportation.
 * **Trading Interface**: `quick_pricer.py` serves as a simplified script for a trading desk to evaluate specific contract scenarios and return a recommendation.
 
 ## Tech Stack
@@ -54,6 +54,7 @@ python expected_loss_calculator.py
 python fico_quantization.py
 python fico_rating_assignment.py
 python nat_gas_analysis.py
+python pricing_model.py
 python quick_pricer.py
 ```
 

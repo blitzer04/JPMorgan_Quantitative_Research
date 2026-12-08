@@ -18,6 +18,7 @@ Associated costs include:
 import pandas as pd
 import numpy as np
 from datetime import datetime, date
+from pathlib import Path
 from typing import List, Union, Dict, Tuple
 from scipy.optimize import curve_fit
 
@@ -26,24 +27,7 @@ from scipy.optimize import curve_fit
 
 def _load_price_model():
     """Load and fit the price estimation model from historical data."""
-    import os
-    
-    # Try multiple possible locations for the CSV file
-    possible_paths = [
-        "Nat_Gas.csv",
-        "/home/claude/Nat_Gas.csv",
-        "/mnt/user-data/uploads/Nat_Gas.csv"
-    ]
-    
-    csv_path = None
-    for path in possible_paths:
-        if os.path.exists(path):
-            csv_path = path
-            break
-    
-    if csv_path is None:
-        raise FileNotFoundError("Nat_Gas.csv not found in expected locations")
-    
+    csv_path = Path(__file__).with_name("Nat_Gas.csv")
     df = pd.read_csv(csv_path)
     df.columns = ["Date", "Price"]
     df["Date"] = pd.to_datetime(df["Date"], format="%m/%d/%y")
