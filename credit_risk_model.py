@@ -583,9 +583,11 @@ def main():
 
 if __name__ == "__main__":
     calculator, results, df = main()
-    
-    # Save calculator for production use
     import pickle
+    import sys
+
+    sys.modules["credit_risk_model"] = sys.modules[__name__]
+    ExpectedLossCalculator.__module__ = "credit_risk_model"
     with open(r'expected_loss_calculator.pkl', 'wb') as f:
         pickle.dump(calculator, f)
     print("✓ Expected loss calculator saved to expected_loss_calculator.pkl\n")

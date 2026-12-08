@@ -26,23 +26,12 @@ import pickle
 import pandas as pd
 import numpy as np
 from typing import Dict, Union
-import sys
-import os
-
-# Add the directory to path to import the class definition
-sys.path.insert(0, '/home/claude')
-sys.path.insert(0, '/mnt/user-data/outputs')
-
-# Import the class definition so pickle can deserialize
-try:
-    from credit_risk_model import ExpectedLossCalculator
-except ImportError:
-    pass
+from pathlib import Path
 
 # Load the pre-trained model and calculator
 _CALCULATOR = None
 try:
-    with open('/mnt/user-data/outputs/expected_loss_calculator.pkl', 'rb') as f:
+    with Path('expected_loss_calculator.pkl').open('rb') as f:
         _CALCULATOR = pickle.load(f)
     print("✓ Expected loss calculator loaded successfully")
 except (FileNotFoundError, AttributeError) as e:

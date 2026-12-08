@@ -1,6 +1,6 @@
-# JPMorgan Quantitative Research
+# Credit Risk and Gas Storage Pricing — Forage Simulation
 
-This repository contains quantitative models and analysis tools developed during the Forage JPMorgan Chase Job Simulation. The project focuses on two primary financial domains: credit risk modeling for retail banking and commodity pricing for natural gas storage contracts.
+This repository contains my analysis for the JPMorgan Chase Quantitative Research job simulation on Forage. It is an educational simulation, not employment at JPMorgan Chase or a production system.
 
 ## Project Modules
 
@@ -12,7 +12,7 @@ This module predicts the probability of default for personal loan borrowers to e
 * **FICO Quantization**: `fico_quantization.py` implements optimal binning of FICO scores using Mean Squared Error (MSE) minimization and Log-Likelihood maximization through dynamic programming to maximize information about default probability.
 * **Rating Assignment**: `fico_rating_assignment.py` provides a utility to map FICO scores to discrete credit ratings (1 to 5) and risk profiles, ranging from "Excellent" to "Very Poor" based on historical default rates.
 * **Feature Engineering**: Includes custom logic for Debt-to-Income (DTI) ratios, FICO score binning, and employment stability indicators.
-* **Calculator**: `expected_loss_calculator.py` provides a production-ready interface to calculate Expected Loss (EL) using the standard formula: `EL = PD x EAD x LGD`.
+* **Calculator**: `expected_loss_calculator.py` demonstrates expected loss using `EL = PD x EAD x LGD`.
 * **Analytics**: Generates comprehensive risk distributions, feature importance plots, and ROC curves to compare model performance.
 
 ### 2. Natural Gas Analysis & Storage Pricing
@@ -37,16 +37,32 @@ This module analyzes historical natural gas price trends and prices complex stor
 * `fico_rating_assignment.py`: Helper script for assigning credit ratings to individual scores.
 * `expected_loss_calculator.py`: Interface for individual and portfolio loss estimation.
 * `nat_gas_analysis.py`: Historical price modeling and forecasting.
-* `pricing-model.py`: Core logic for storage contract valuation.
+* `pricing_model.py`: Core logic for storage contract valuation.
 * `quick_pricer.py`: Simplified tool for rapid contract pricing.
 
 ## Getting Started
 
-1. Ensure `Loan_Data.csv` and `Nat_Gas.csv` are available in the project directory.
-2. Run `credit_risk_model.py` to train the risk model and export the serialized calculator.
-3. Run `fico_quantization.py` to determine optimal FICO score buckets for the portfolio.
-4. Execute `nat_gas_analysis.py` to view price trends and seasonal extrapolations.
-5. Use `quick_pricer.py` to value a sample natural gas storage contract with custom parameters.
+Use Python 3.11 and run these commands from the repository root, alongside the two included simulation CSVs:
+
+```sh
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+export MPLBACKEND=Agg
+python credit_risk_model.py
+python expected_loss_calculator.py
+python fico_quantization.py
+python fico_rating_assignment.py
+python nat_gas_analysis.py
+python quick_pricer.py
+```
+
+Training produces `expected_loss_calculator.pkl`, which the calculator demo loads. Only load an artifact you generated locally; pickle files from untrusted sources are unsafe. The scripts also write PNGs to the working directory.
+
+## Interpreting the outputs
+
+- **Credit risk:** Compare ROC-AUC, average precision, precision, recall and F1 on the held-out split. For the expected-loss demo, inspect the assumed recovery rate and verify that EL equals PD times exposure times loss given default. Results from this simulation dataset do not validate performance on a real loan portfolio.
+- **Gas storage:** Inspect the historical observations against the fitted seasonal curve and separately assess the extrapolation; the chart does not report out-of-sample forecasting performance. Review the contract's cash flows and how the valuation changes with storage, transport and handling costs.
 
 ## Visualizations
 

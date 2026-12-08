@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+/expected_loss_calculator.pkl
+/credit_risk_analysis.png
+/fico_quantization_analysis.png
+/nat_gas_analysis.png
